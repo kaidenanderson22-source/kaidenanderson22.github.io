@@ -47,6 +47,18 @@ h2{font-size:28px;line-height:1.1;text-transform:uppercase;margin:7px 0 0;letter
 form{display:flex;gap:8px;max-width:420px;width:100%}input{min-width:0;flex:1;padding:13px;border:0;background:white;color:#111}button{border:0;background:#101317;color:white;padding:0 17px;font-weight:900;text-transform:uppercase;font-size:10px;letter-spacing:1px;cursor:pointer}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:12px}
 .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.a1-countdown{background:linear-gradient(110deg,#171b21,#260d10 72%,#3a1014);border-bottom:1px solid #4a2529;padding:24px 0}
+.a1-inner{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.a1-label{color:var(--red);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.a1-title{font-size:clamp(22px,4vw,34px);font-weight:950;line-height:1.05;text-transform:uppercase;margin:5px 0}
+.a1-sub{font-size:12px;color:var(--muted)}
+.a1-timer{display:flex;gap:10px}
+.a1-unit{min-width:70px;text-align:center;background:#0b0d10;border:1px solid #3a414b;padding:10px 9px}
+.a1-number{display:block;font-size:clamp(24px,4vw,36px);font-weight:950;line-height:1.1;font-variant-numeric:tabular-nums}
+.a1-caption{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-top:5px}
+@media(max-width:600px){.a1-inner{align-items:flex-start;flex-direction:column;gap:15px}.a1-timer{width:100%;gap:7px}.a1-unit{flex:1;min-width:0;padding:10px 4px}.a1-number{font-size:27px}}
+
 @media(max-width:760px){.brand-logo{width:205px;max-height:58px}nav{display:none;position:absolute;top:76px;left:0;right:0;background:#0b0d10;padding:18px;flex-direction:column;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}.hero{min-height:440px}.grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}.newsletter{align-items:flex-start;flex-direction:column}form{max-width:none}h1{letter-spacing:-2px}}
 </style>
 </head>
@@ -57,6 +69,22 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <nav><a href="#latest">Latest News</a><a href="#world">Worldwide</a><a href="#race">Race Calendar</a><a href="#about">About</a></nav>
 </div></header>
 <main>
+
+<div class="a1-countdown" aria-label="Countdown to Anaheim 1">
+  <div class="wrap a1-inner">
+    <div>
+      <div class="a1-label">The countdown is on</div>
+      <div class="a1-title">Anaheim 1 · 2027</div>
+      <div class="a1-sub">January 9 · Angel Stadium · The 2027 Supercross season starts here</div>
+    </div>
+    <div class="a1-timer" id="a1-timer" aria-live="off">
+      <div class="a1-unit"><span class="a1-number" id="a1-days">--</span><span class="a1-caption">Days</span></div>
+      <div class="a1-unit"><span class="a1-number" id="a1-hours">--</span><span class="a1-caption">Hours</span></div>
+      <div class="a1-unit"><span class="a1-number" id="a1-minutes">--</span><span class="a1-caption">Minutes</span></div>
+      <div class="a1-unit"><span class="a1-number" id="a1-seconds">--</span><span class="a1-caption">Seconds</span></div>
+    </div>
+  </div>
+</div>
 <div class="hero"><div class="wrap hero-content">
 <div class="kicker">The world of motocross starts here</div>
 <h1>First Choice<br>SMX</h1>
@@ -111,5 +139,18 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 </div></section>
 </main>
 <footer><div class="wrap footer-row"><div><strong style="color:white">FIRST CHOICE SMX</strong><br>Worldwide motocross & Supercross coverage.</div><div>© <span id="year"></span> First Choice SMX · Add your contact and social links</div></div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+(function(){
+ const target=new Date('2027-01-09T00:00:00-08:00').getTime();
+ const ids=['days','hours','minutes','seconds'];
+ function update(){
+  let diff=Math.max(0,target-Date.now());
+  const values=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
+  ids.forEach((id,i)=>{document.getElementById('a1-'+id).textContent=String(values[i]).padStart(2,'0')});
+  if(diff===0) document.querySelector('.a1-label').textContent='Race day is here!';
+ }
+ update();setInterval(update,1000);
+})();
+</script>
 </body></html>
